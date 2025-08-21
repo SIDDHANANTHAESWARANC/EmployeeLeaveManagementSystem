@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Leave history</title>
+</head>
+<body>
+<table>
+<tbody>
+    <tr th:each="leave : ${leaves}">
+        <td th:text="${leave.empId}"></td>
+        <td th:text="${leave.empName}"></td>
+        <td th:text="${leave.leave_type}"></td>
+        <td th:text="${leave.reason_for_leave}"></td>
+        <td th:text="${leave.no_of_days_req}"></td>
+        <td th:text="${leave.starting_date}"></td>
+        <td th:text="${leave.ending_date}"></td>
+        <td th:text="${leave.status}"></td>
+
+    </tr>
+</tbody>
+</table>
+</body>
+</html>

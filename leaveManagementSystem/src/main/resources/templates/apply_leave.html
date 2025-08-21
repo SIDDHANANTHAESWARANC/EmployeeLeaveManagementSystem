@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Employee View Page</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        .topnav {
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            overflow: hidden;
+            background-color: rgb(130, 16, 196);
+        }
+
+        img {
+            float: left;
+            padding: 14px 16px;
+        }
+
+        .topnav a:hover {
+            background-color: #ddd;
+            color: rgba(130, 16, 196, 0.684);
+        }
+
+        .topnav a.active {
+            background-color: rgb(130, 16, 196);
+            color: white;
+        }
+
+        .topnav a {
+            float: right;
+            color: #f2f2f2;
+            text-align: center;
+            padding: 14px 16px;
+            text-decoration: none;
+            font-size: 17px;
+            font-weight: bold;
+        }
+
+        .sidebar {
+            margin: 0;
+            padding: 0;
+            width: 200px;
+            background-color: #f1f1f1;
+            position: fixed;
+            height: 100%;
+            overflow: auto;
+        }
+
+        .sidebar a {
+            display: block;
+            color: black;
+            padding: 16px;
+            text-decoration: none;
+        }
+
+        .sidebar a.active {
+            background-color: #04AA6D;
+            color: white;
+        }
+
+        .sidebar a:hover:not(.active) {
+            background-color: #555;
+            color: white;
+        }
+
+        div.content {
+            margin-top: 80px;
+            margin-left: 200px;
+            padding: 16px; /* Changed to 16px for consistent padding */
+        }
+
+        @media screen and (max-width: 700px) {
+            .sidebar {
+                width: 100%;
+                height: auto;
+                position: relative;
+            }
+            .sidebar a { float: left; }
+            div.content { margin-left: 0; }
+        }
+
+        @media screen and (max-width: 400px) {
+            .sidebar a {
+                text-align: center;
+                float: none;
+            }
+        }
+
+        h4 {
+            color: green;
+            text-align: center;
+        }
+
+        form {
+            max-width: 400px; /* Limit width for better appearance */
+            margin: 0 auto; /* Center the form */
+            padding: 20px;
+            background-color: #f9f9f9;
+            border-radius: 8px; /* Rounded corners */
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1); /* Subtle shadow for depth */
+        }
+
+        input[type="text"],
+        input[type="date"] {
+            width: calc(100% - 22px); /* Full width with padding adjustment */
+            padding: 10px;
+            margin: 8px 0; /* Margin for spacing */
+            border: 1px solid #ccc; /* Light border */
+            border-radius: 4px; /* Rounded edges */
+        }
+
+        input[type="submit"] {
+            background-color: rgb(130, 16, 196);
+            color: white;
+            padding: 10px;
+            border: none;
+            border-radius: 4px; /* Rounded edges */
+            cursor: pointer; /* Pointer cursor on hover */
+            width: 100%; /* Full width */
+            font-size: 16px; /* Increase font size */
+        }
+
+        input[type="submit"]:hover {
+            background-color: rgb(130, 16, 196); /* Change color on hover */
+        }
+    </style>
+</head>
+<body>
+<div class="topnav">
+    <img src="/images/Capture.JPG" width="10%"/>
+</div>
+
+<div class="sidebar">
+    <a th:href="@{apply_leave}">Apply Leave</a>
+    <a th:href="@{leave_history}">Leave History</a>
+    <a th:href="@{approved_leave}">Approved Leave</a>
+    <a th:href="@{pending_leave}">Pending Leave</a>
+    <a th:href="@{rejected_leave}">Rejected Leave</a>
+</div>
+
+<div class="content">
+    <h4 th:text="${credentials}"></h4><br>
+    <form action="/applied">
+        <label for="leave_type">Leave Type:</label>
+        <input type="text" name="leave_type" id="leave_type" required>
+
+        <label for="reason_for_leave">Reason for Leave:</label>
+        <input type="text" name="reason_for_leave" id="reason_for_leave" required>
+
+        <label for="starting_date">Starting Date:</label>
+        <input type="date" name="starting_date" id="starting_date" required>
+
+        <label for="ending_date">Ending Date:</label>
+        <input type="date" name="ending_date" id="ending_date" required>
+
+        <input type="submit" value="Submit">
+    </form>
+</div>
+</body>
+</html>
